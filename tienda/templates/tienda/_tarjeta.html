@@ -1,0 +1,21 @@
+{% load formato %}
+<article class="tarjeta">
+  <a class="tarjeta-enlace" href="{% url 'detalle' p.slug %}">
+    <div class="foto">
+      {% if p.imagen %}
+        <img src="{{ p.imagen.url }}" alt="{{ p.nombre }}" loading="lazy">
+      {% else %}
+        <div class="veta" aria-hidden="true"></div>
+      {% endif %}
+      {% if p.descuento %}<span class="sello">−{{ p.descuento }}%</span>{% endif %}
+    </div>
+    <h3>{{ p.nombre }}</h3>
+    <p class="precio">
+      {{ p.precio|clp }}
+      {% if p.descuento %}<s>{{ p.precio_anterior|clp }}</s>{% endif %}
+    </p>
+  </a>
+  <div class="tarjeta-acciones">
+    <a class="boton-consultar" href="{{ p.wsp_url|default:p.whatsapp_url }}" target="_blank" rel="noopener">Consultar</a>
+  </div>
+</article>

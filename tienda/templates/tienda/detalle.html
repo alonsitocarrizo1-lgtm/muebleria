@@ -1,0 +1,95 @@
+{% extends "tienda/base.html" %}
+{% load formato %}
+
+{% block titulo %}{{ p.nombre }} · {{ NOMBRE_TIENDA }}{% endblock %}
+{% block descripcion %}{{ p.nombre }}: {{ p.descripcion|default:"mueble de madera maciza hecho a mano"|truncatechars:150 }}{% endblock %}
+{% block contenido %}
+<main class="detalle">
+  <a class="volver" href="{% url 'inicio' %}">← Volver al catálogo</a>
+
+  <div class="detalle-grid">
+    <div class="galeria">
+      <div class="foto grande">
+        {% if p.imagen %}
+          <img id="foto-principal" src="{{ p.imagen.url }}" alt="{{ p.nombre }}">
+        {% else %}
+          <span class="veta" aria-hidden="true"></span>
+        {% endif %}
+      </div>
+
+      {% if p.imagen %}
+      <div class="miniaturas">
+        <button type="button" class="mini activa" data-src="{{ p.imagen.url }}"><img src="{{ p.imagen.url }}" alt=""></button>
+        {% if p.imagen_secundaria %}
+          <button type="button" class="mini" data-src="{{ p.imagen_secundaria.url }}"><img src="{{ p.imagen_secundaria.url }}" alt=""></button>
+        {% endif %}
+        {% for f in p.fotos.all %}
+          <button type="button" class="mini" data-src="{{ f.imagen.url }}"><img src="{{ f.imagen.url }}" alt=""></button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="ficha">
+      <p class="cat">{{ p.categoria.nombre }}</p>
+      <h1>{{ p.nombre }}</h1>
+
+      <p class="precio grande-precio">
+        {{ p.precio|clp }}
+        {% if p.descuento %}
+          <s>{{ p.precio_anterior|clp }}</s>
+          <span class="sello en-linea">−{{ p.descuento }}%</span>
+        {% endif %}
+      </p>
+
+      {% if p.descripcion %}<p>{{ p.descripcion|linebreaksbr }}</p>{% endif %}
+
+      <dl>
+        <dt>Material</dt><dd>{{ p.material|default:"Madera maciza" }}</dd>
+        <dt>Medidas</dt><dd>{{ p.medidas|default:"A pedido" }}</dd>
+        <dt>Despacho</dt><dd>Fabricación por encargo, 15 a 25 días hábiles</dd>
+      </dl>
+
+      <a class="boton boton-wsp" href="{{ p.wsp_url|default:p.whatsapp_url }}" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        Consultar por WhatsApp
+      </a>
+
+      <ul class="pilares">
+        <li><span>✦</span><strong>Hecho a mano</strong>Fabricación artesanal</li>
+        <li><span>✦</span><strong>A medida</strong>Personaliza tu mueble</li>
+        <li><span>✦</span><strong>Despacho</strong>Región de Los Ríos</li>
+      </ul>
+
+      <div class="info-compra">
+        <p><strong>Pago:</strong> transferencia o 3 y 6 cuotas sin interés.</p>
+        <p><strong>Envío gratis:</strong> en la Región de Los Ríos desde $199.990.</p>
+        <p><strong>Garantía:</strong> 6 meses contra defectos de fabricación.</p>
+      </div>
+    </div>
+  </div>
+
+  {% if relacionados %}
+    <h2 class="sub">También te podría interesar</h2>
+    <div class="grilla">
+      {% for p in relacionados %}
+        {% include "tienda/_tarjeta.html" %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</main>
+
+<script>
+  const principal = document.getElementById("foto-principal");
+  document.querySelectorAll(".mini").forEach(function (boton) {
+    boton.addEventListener("click", function () {
+      if (!principal) return;
+      principal.src = boton.dataset.src;
+      document.querySelectorAll(".mini").forEach(function (m) { m.classList.remove("activa"); });
+      boton.classList.add("activa");
+    });
+  });
+</script>
+{% endblock %}

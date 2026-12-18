@@ -1,0 +1,99 @@
+{% extends "tienda/base.html" %}
+{% load static %}
+
+{% block contenido %}
+<section class="hero">
+  <div class="hero-texto">
+    <span class="etiqueta">Diseño artesanal · Región de Los Ríos</span>
+    <h1>Madera maciza,<br>hecha para quedarse</h1>
+    <p>Escritorios y mesas fabricados a mano, con vetas que no se repiten.</p>
+    <a class="boton" href="#catalogo">Ver colección</a>
+  </div>
+  <div class="hero-foto">
+    <img src="{% static 'img/hero-1.jpg' %}" alt="Muebles de madera maciza">
+  </div>
+</section>
+
+<div class="cinta-beneficios">
+  <span>✦ Madera maciza seleccionada y secada</span>
+  <span>✦ Estructura de acero con soldadura reforzada</span>
+  <span>✦ Fabricación artesanal a medida</span>
+  <span>✦ Despacho en la Región de Los Ríos</span>
+</div>
+
+<section class="lineas" aria-label="Categorías">
+  {% for c in menu_categorias %}
+  <a class="linea {% if c.slug == categoria_activa %}activa{% endif %}" href="?categoria={{ c.slug }}#catalogo">
+    <span class="circulo">{% if c.imagen %}<img src="{{ c.imagen.url }}" alt="{{ c.nombre }}">{% else %}{{ c.nombre|slice:":1" }}{% endif %}</span>
+    {{ c.nombre }}
+  </a>
+  {% endfor %}
+</section>
+
+<main id="catalogo" class="catalogo">
+  <form class="barra" action="#catalogo" method="get">
+    {% if categoria_activa %}<input type="hidden" name="categoria" value="{{ categoria_activa }}">{% endif %}
+    {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+    <p class="cuenta">{{ productos|length }} producto{{ productos|length|pluralize }}
+      {% if categoria_activa or q %}· <a href="{% url 'inicio' %}">Quitar filtros</a>{% endif %}</p>
+    <label>Ordenar por
+      <select name="orden" onchange="this.form.submit()">
+        {% for k, nombre in ordenes %}<option value="{{ k }}" {% if k == orden %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+      </select>
+    </label>
+  </form>
+
+  {% if productos %}
+  <div class="grilla">{% for p in productos %}{% include "tienda/_tarjeta.html" %}{% endfor %}</div>
+  {% else %}
+  <p class="vacio">No encontramos muebles con ese filtro. <a href="{% url 'inicio' %}">Ver todo el catálogo</a>.</p>
+  {% endif %}
+</main>
+
+<section class="como-comprar" id="como-comprar">
+  <h2>Cómo comprar</h2>
+  <ol class="pasos">
+    <li>
+      <span>1</span>
+      <h3>Elige</h3>
+      <p>Revisa el catálogo y escoge el mueble que te guste.</p>
+    </li>
+    <li>
+      <span>2</span>
+      <h3>Consulta</h3>
+      <p>Escríbenos por WhatsApp para acordar medidas y forma de pago.</p>
+    </li>
+    <li>
+      <span>3</span>
+      <h3>Fabricamos</h3>
+      <p>Tu mueble se hace por encargo, en 15 a 25 días hábiles.</p>
+    </li>
+    <li>
+      <span>4</span>
+      <h3>Recibe</h3>
+      <p>Despachamos en la Región de Los Ríos.</p>
+    </li>
+  </ol>
+  <a class="boton boton-catalogo" href="#catalogo">Ver catálogo</a>
+</section>
+
+<section class="preguntas">
+  <h2>Preguntas frecuentes</h2>
+  <details>
+    <summary>¿Hacen muebles a medida?</summary>
+    <p>Sí, acordamos las medidas contigo por WhatsApp.</p>
+  </details>
+  <details>
+    <summary>¿Cuánto demora la fabricación?</summary>
+    <p>Entre 15 y 25 días hábiles.</p>
+  </details>
+  <details>
+    <summary>¿Dónde despachan?</summary>
+    <p>En la Región de Los Ríos, gratis en compras desde $199.990.</p>
+  </details>
+  <details>
+    <summary>¿Puedo pagar en cuotas?</summary>
+    <p>Sí, en 3 y 6 cuotas sin interés.</p>
+  </details>
+</section>
+{% endblock %}

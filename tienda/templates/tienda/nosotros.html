@@ -1,0 +1,68 @@
+{% extends "tienda/base.html" %}
+{% load static %}
+{% block titulo %}Sobre nosotros · {{ NOMBRE_TIENDA }}{% endblock %}
+{% block contenido %}
+<style>
+  .nos { max-width:1100px; margin:0 auto; padding:64px 24px 96px; display:flex; flex-direction:column; gap:96px; }
+  .nos h1, .nos h2, .nos h3 { font-family:'Cormorant Garamond',serif; font-weight:500; margin:0 0 12px; }
+  .nos h1 { font-size:clamp(38px,6vw,60px); line-height:1.1; }
+  .nos h2 { font-size:40px; }
+  .nos h3 { font-size:28px; }
+  .nos p { line-height:1.7; margin:0; }
+  .nos-intro { text-align:center; }
+  .nos-foto { position:relative; background:#E7E1D8; aspect-ratio:21/9; }
+  .nos-foto img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .nos-historia { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:64px; align-items:center; }
+  .nos-historia .nos-foto { aspect-ratio:4/5; }
+  .nos-maderas { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:40px; margin-top:24px; }
+  .nos-maderas .nos-foto { aspect-ratio:3/2; margin-bottom:20px; }
+  .nos-pasos { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:40px; }
+  .nos-pasos div { border-top:1px solid #C9BFAF; padding-top:20px; }
+  .nos-pasos span { color:#7A5E35; }
+  .nos-boton { align-self:center; border:1px solid #1B2430; color:#1B2430; text-decoration:none; padding:16px 36px; }
+</style>
+
+<main class="nos">
+  <header class="nos-intro">
+    <h1>Muebles hechos con calma</h1>
+    <p>Madera maciza, por encargo, en la Región de Los Ríos.</p>
+  </header>
+
+  <!-- Foto principal: tienda/static/img/nosotros-1.jpg -->
+  <div class="nos-foto"><img src="{% static 'img/nosotros-1.jpg' %}" alt="Nuestro taller" onerror="this.remove()"></div>
+
+  <section class="nos-historia">
+    <!-- Segunda foto: tienda/static/img/nosotros-2.jpg -->
+    <div class="nos-foto"><img src="{% static 'img/nosotros-2.jpg' %}" alt="Trabajando la madera" onerror="this.remove()"></div>
+    <div>
+      <h2>Nuestra historia</h2>
+      <!-- Cambia este texto por tu historia real -->
+      <p>Trabajamos la madera maciza para crear muebles por encargo, pensados para cada espacio.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Nuestras maderas</h2>
+    <div class="nos-maderas">
+    <div>
+      <div class="nos-foto"><img src="{% static 'img/madera-pino.jpg' %}" alt="Veta de pino" onerror="this.remove()"></div>
+      <h3>Pino</h3>
+      <p>Claro y cálido, con vetas y nudos visibles. Una alternativa accesible que admite bien distintos tintes. Al ser más blando, conviene protegerlo de golpes.</p>
+    </div>
+    <div>
+      <div class="nos-foto"><img src="{% static 'img/madera-rauli.jpg' %}" alt="Veta de raulí" onerror="this.remove()"></div>
+      <h3>Raulí</h3>
+      <p>Madera nativa chilena, de tono rosado a café rojizo y veta fina. Elegante y estable, ideal para piezas protagonistas.</p>
+    </div>
+    </div>
+  </section>
+
+  <section class="nos-pasos">
+    <div><span>01</span><h3>Conversamos</h3><p>Nos cuentas qué necesitas y el espacio que tienes.</p></div>
+    <div><span>02</span><h3>Fabricamos</h3><p>Acordamos medidas y madera, y lo hacemos a mano.</p></div>
+    <div><span>03</span><h3>Entregamos</h3><p>Coordinamos el despacho de tu mueble.</p></div>
+  </section>
+
+  <a class="nos-boton" href="https://wa.me/{{ WHATSAPP }}" target="_blank" rel="noopener">Cotiza tu mueble</a>
+</main>
+{% endblock %}

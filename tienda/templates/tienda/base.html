@@ -27,6 +27,7 @@
       {% for c in menu_categorias %}
         <a href="{% url 'inicio' %}?categoria={{ c.slug }}#catalogo">{{ c.nombre }}</a>
       {% endfor %}
+      <a href="{% url 'nosotros' %}">Nosotros</a>
     </nav>
   </header>
 
@@ -49,6 +50,7 @@
     <div>
       <strong>Tienda</strong>
       <p><a href="{% url 'inicio' %}#catalogo">Catálogo</a></p>
+      <p><a href="{% url 'nosotros' %}">Sobre nosotros</a></p>
       <p><a href="{% url 'inicio' %}#como-comprar">Cómo comprar</a></p>
       <p><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
     </div>

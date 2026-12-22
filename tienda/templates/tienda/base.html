@@ -42,7 +42,7 @@
     <div>
       <strong>Contacto</strong>
       <p><a href="https://wa.me/{{ WHATSAPP }}" target="_blank" rel="noopener">WhatsApp +{{ WHATSAPP }}</a></p>
-      <p>correo@ejemplo.cl</p>
+      {% if sitio.correo %}<p>{{ sitio.correo }}</p>{% endif %}
       <p>Región de Los Ríos, Chile</p>
       <p>Lunes a viernes, 9:00 a 18:00</p>
     </div>
@@ -52,7 +52,7 @@
       <p><a href="{% url 'inicio' %}#catalogo">Catálogo</a></p>
       <p><a href="{% url 'nosotros' %}">Sobre nosotros</a></p>
       <p><a href="{% url 'inicio' %}#como-comprar">Cómo comprar</a></p>
-      <p><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
+      {% if sitio.instagram %}<p><a href="{{ sitio.instagram }}" target="_blank" rel="noopener">Instagram</a></p>{% endif %}
     </div>
   </footer>
   <p class="derechos">© 2026 {{ NOMBRE_TIENDA }}. Todos los derechos reservados.</p>

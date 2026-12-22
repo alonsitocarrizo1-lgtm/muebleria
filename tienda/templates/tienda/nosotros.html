@@ -24,20 +24,17 @@
 
 <main class="nos">
   <header class="nos-intro">
-    <h1>Muebles hechos con calma</h1>
-    <p>Madera maciza, por encargo, en la Región de Los Ríos.</p>
+    <h1>{{ sitio.titulo }}</h1>
+    <p>{{ sitio.subtitulo }}</p>
   </header>
 
-  <!-- Foto principal: tienda/static/img/nosotros-1.jpg -->
-  <div class="nos-foto"><img src="{% static 'img/nosotros-1.jpg' %}" alt="Nuestro taller" onerror="this.remove()"></div>
+  <div class="nos-foto"><img src="{% if sitio.foto_principal %}{{ sitio.foto_principal.url }}{% else %}{% static 'img/nosotros-1.jpg' %}{% endif %}" alt="Nuestro taller" onerror="this.remove()"></div>
 
   <section class="nos-historia">
-    <!-- Segunda foto: tienda/static/img/nosotros-2.jpg -->
-    <div class="nos-foto"><img src="{% static 'img/nosotros-2.jpg' %}" alt="Trabajando la madera" onerror="this.remove()"></div>
+    <div class="nos-foto"><img src="{% if sitio.foto_historia %}{{ sitio.foto_historia.url }}{% else %}{% static 'img/nosotros-2.jpg' %}{% endif %}" alt="Trabajando la madera" onerror="this.remove()"></div>
     <div>
       <h2>Nuestra historia</h2>
-      <!-- Cambia este texto por tu historia real -->
-      <p>Trabajamos la madera maciza para crear muebles por encargo, pensados para cada espacio.</p>
+      {{ sitio.historia|linebreaks }}
     </div>
   </section>
 
@@ -45,14 +42,14 @@
     <h2>Nuestras maderas</h2>
     <div class="nos-maderas">
     <div>
-      <div class="nos-foto"><img src="{% static 'img/madera-pino.jpg' %}" alt="Veta de pino" onerror="this.remove()"></div>
+      <div class="nos-foto"><img src="{% if sitio.foto_pino %}{{ sitio.foto_pino.url }}{% else %}{% static 'img/madera-pino.jpg' %}{% endif %}" alt="Veta de pino" onerror="this.remove()"></div>
       <h3>Pino</h3>
-      <p>Claro y cálido, con vetas y nudos visibles. Una alternativa accesible que admite bien distintos tintes. Al ser más blando, conviene protegerlo de golpes.</p>
+      <p>{{ sitio.texto_pino }}</p>
     </div>
     <div>
-      <div class="nos-foto"><img src="{% static 'img/madera-rauli.jpg' %}" alt="Veta de raulí" onerror="this.remove()"></div>
+      <div class="nos-foto"><img src="{% if sitio.foto_rauli %}{{ sitio.foto_rauli.url }}{% else %}{% static 'img/madera-rauli.jpg' %}{% endif %}" alt="Veta de raulí" onerror="this.remove()"></div>
       <h3>Raulí</h3>
-      <p>Madera nativa chilena, de tono rosado a café rojizo y veta fina. Elegante y estable, ideal para piezas protagonistas.</p>
+      <p>{{ sitio.texto_rauli }}</p>
     </div>
     </div>
   </section>

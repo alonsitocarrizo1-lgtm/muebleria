@@ -48,7 +48,7 @@ class Producto(models.Model):
         return 0
 
     def whatsapp_url(self, base_url=""):
-        numero = getattr(settings, "WHATSAPP", "").strip()
+        numero = DatosSitio.actual().whatsapp.strip()
         precio_formateado = f"${self.precio:,.0f}".replace(",", ".")
         mensaje = f"Hola, me interesa el mueble *{self.nombre}* ({precio_formateado}). ¿Tienen disponibilidad o plazo de fabricación?"
         if base_url:
@@ -66,3 +66,33 @@ class FotoProducto(models.Model):
 
     def __str__(self):
         return f"Foto de {self.producto.nombre}"
+
+class DatosSitio(models.Model):
+    """Datos editables desde el panel. Existe un solo registro."""
+    whatsapp = models.CharField(max_length=15, default="56912345678", help_text="Solo números, con 56. Ej: 56912345678")
+    correo = models.EmailField(blank=True)
+    instagram = models.URLField(blank=True, help_text="Dirección completa de tu perfil")
+    titulo = models.CharField("Título de Nosotros", max_length=80, default="Muebles hechos con calma")
+    subtitulo = models.CharField(max_length=160, default="Madera maciza, por encargo, en la Región de Los Ríos.")
+    historia = models.TextField(default="Trabajamos la madera maciza para crear muebles por encargo, pensados para cada espacio.")
+    texto_pino = models.TextField("Texto del pino", default="Claro y cálido, con vetas y nudos visibles. Una alternativa accesible que admite bien distintos tintes. Al ser más blando, conviene protegerlo de golpes.")
+    texto_rauli = models.TextField("Texto del raulí", default="Madera nativa chilena, de tono rosado a café rojizo y veta fina. Elegante y estable, ideal para piezas protagonistas.")
+    foto_principal = models.ImageField(upload_to="sitio/", blank=True)
+    foto_historia = models.ImageField(upload_to="sitio/", blank=True)
+    foto_pino = models.ImageField("Foto del pino", upload_to="sitio/", blank=True)
+    foto_rauli = models.ImageField("Foto del raulí", upload_to="sitio/", blank=True)
+
+    class Meta:
+        verbose_name = "datos del sitio"
+        verbose_name_plural = "datos del sitio"
+
+    def __str__(self):
+        return "Datos del sitio"
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def actual(cls):
+        return cls.objects.filter(pk=1).first() or cls()

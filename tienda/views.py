@@ -59,3 +59,5 @@ def detalle(request, slug):
         "p": producto,
         "relacionados": relacionados,
     })
+def nosotros(request):
+    return render(request, "tienda/nosotros.html")

@@ -1,7 +1,6 @@
 from django.contrib import admin
 from .models import Categoria, Producto, FotoProducto
 
-
 class FotoInline(admin.TabularInline):
     model = FotoProducto
     extra = 3

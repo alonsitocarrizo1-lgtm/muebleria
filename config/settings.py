@@ -95,5 +95,5 @@ if not DEBUG:
     X_FRAME_OPTIONS = "DENY"
 
 # Datos del negocio
-NOMBRE_TIENDA = os.environ.get("NOMBRE_TIENDA", "MuebleríaFina")
+NOMBRE_TIENDA = os.environ.get("NOMBRE_TIENDA", "MuebleríaFina") 
 WHATSAPP = os.environ.get("WHATSAPP", "56912345678")
